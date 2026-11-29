@@ -7,8 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Reflexive">
-  <title>Reflexive Practice</title>
+  <title>The Sociological Tenth Step</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -437,12 +439,16 @@
       font-size: 12px;
       letter-spacing: 0.08em;
       color: var(--text-dim);
-      transition: transform 0.3s ease;
+      transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+      opacity: 0;
+      visibility: hidden;
       pointer-events: none;
       z-index: 100;
     }
     #save-toast.visible {
       transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
     }
 
     /* ─── COMPLETE SCREEN ─── */
@@ -597,6 +603,125 @@
       margin: 24px 0;
     }
 
+    /* ─── STUDENT EDITION ADDITIONS ─── */
+    .landing-kicker {
+      font-family: var(--font-head);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+      margin-bottom: 10px;
+    }
+    .text-link {
+      display: inline-block;
+      background: none;
+      border: none;
+      padding: 8px 0;
+      margin-top: 4px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text-dim);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .text-link:hover { color: var(--text-mid); }
+    .install-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 0 0 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-mid);
+    }
+    .install-card h3 {
+      font-family: var(--font-head);
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .install-card ol { margin: 8px 0 4px 18px; }
+    .install-card li { margin-bottom: 4px; }
+    .install-card .btn-secondary { margin-top: 10px; }
+    .install-card .dismiss {
+      display: block;
+      margin: 10px auto 0;
+      font-size: 12px;
+    }
+    .about-kicker {
+      font-family: var(--font-head);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+      margin-bottom: 8px;
+    }
+    .about-title {
+      font-family: var(--font-head);
+      font-size: clamp(30px, 7vw, 40px);
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+    .about-body p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin-bottom: 18px;
+    }
+    .about-body strong { color: var(--text); font-weight: 500; }
+    .about-signature {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-style: italic;
+      color: var(--accent);
+      margin: 24px 0 4px;
+    }
+    .about-affil {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 32px;
+    }
+    .about-rule {
+      height: 1px;
+      background: var(--border);
+      margin: 28px 0;
+    }
+    .export-block {
+      margin-top: 28px;
+    }
+    .export-title {
+      font-family: var(--font-head);
+      font-size: 20px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .export-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+    .detail-a { white-space: pre-wrap; }
+    .btn-ghost.danger { color: var(--danger); }
+    .storage-warning {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: #3a1f1f;
+      color: #f0d0d0;
+      padding: 10px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
     /* ─── UTIL ─── */
     .mt-16 { margin-top: 16px; }
     .mt-24 { margin-top: 24px; }
@@ -616,7 +741,13 @@
     <div class="app-header">
       <span class="app-wordmark">Structure &amp; Biography</span>
       <div class="header-actions">
-        <button class="icon-btn" onclick="goHistory()" title="Entry history">
+        <button class="icon-btn" onclick="goAbout()" title="About this practice" aria-label="About this practice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v6M12 7.5v.01" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="icon-btn" onclick="goHistory()" title="Entry history" aria-label="Entry history">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M12 8v4l3 3M3.05 11A9 9 0 1 0 5 5.3"/>
             <path d="M3 3v4h4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -625,11 +756,14 @@
       </div>
     </div>
 
+    <div class="landing-kicker">The Sociological Tenth Step</div>
     <div id="landing-date" class="landing-date"></div>
     <h1 class="landing-title">Reflexive<br><em>Practice</em></h1>
     <p class="landing-subtitle">A daily sociological inventory for awareness,<br>accountability, and growth.</p>
 
     <div id="today-status"></div>
+
+    <div id="install-card" class="install-card" hidden></div>
 
     <button class="btn-primary" id="start-btn" onclick="startPractice()">Begin Today's Practice</button>
     <button class="btn-secondary" onclick="goHistory()">View Past Entries</button>
@@ -639,6 +773,8 @@
       We can never stand outside it."
       <cite>— Dorothy Smith</cite>
     </div>
+
+    <button class="text-link" onclick="goAbout()">Why this practice</button>
   </div>
 
   <!-- ═══ BREATH ═══ -->
@@ -860,6 +996,41 @@
     <button class="btn-secondary" onclick="goHistory()">View All Entries</button>
   </div>
 
+  <!-- ═══ ABOUT ═══ -->
+  <div id="screen-about" class="screen">
+    <div class="app-header">
+      <span class="app-wordmark">About</span>
+      <button class="icon-btn" onclick="goScreen('landing')" title="Close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="about-kicker">A note from your instructor</div>
+    <h2 class="about-title">Why This Practice</h2>
+
+    <div class="about-body">
+      <p>I built this journal because the questions we asked in class do not retire when the semester ends. Sociology is a way of paying attention, and attention takes practice.</p>
+      <p>The tenth step in the recovery tradition is a continuing personal inventory. We look honestly at the day, and when we are wrong, we say so promptly. This journal is a sociological version of that discipline. It asks what you reproduced today, what you resisted, and what repair you owe. It keeps the personal and the structural in the same frame, because neither one explains the other away.</p>
+      <p>Nothing you write here is submitted, shared, or graded. It stays on your device unless you choose to export it. Keep it private, or share it with someone you trust. If you miss a day, begin again. That is the whole method.</p>
+      <p>Thank you for the work you did this semester. Keep practicing.</p>
+    </div>
+
+    <div class="about-signature">Dean T. Hall</div>
+    <div class="about-affil">Department of Sociology</div>
+
+    <div class="about-rule"></div>
+
+    <div class="about-body">
+      <p><strong>How to use it.</strong> Set aside a few minutes at the end of the day. The practice begins with a short breathing exercise, then moves through three sections: Inventory, Dialogue, and Integration. Answers save automatically.</p>
+      <p><strong>Keep your writing.</strong> Add the journal to your home screen so it opens like an app. Download your entries at the end of each month. If you change phones, export first. Entries do not transfer on their own.</p>
+    </div>
+
+    <button class="btn-primary" onclick="goScreen('landing')">Return Home</button>
+    <div style="padding-bottom: 40px;"></div>
+  </div>
+
   <!-- ═══ HISTORY ═══ -->
   <div id="screen-history" class="screen">
     <div class="app-header">
@@ -875,6 +1046,13 @@
     <p class="history-desc">Your practice, over time.</p>
 
     <ul class="entry-list" id="entry-list"></ul>
+
+    <div class="export-block">
+      <div class="export-title">Keep a copy</div>
+      <p class="export-desc">Your entries live only on this device. Download them before you change phones or clear your browser.</p>
+      <button class="btn-secondary" onclick="exportEntries()">Download Entries</button>
+      <button class="btn-ghost" style="display:block; margin: 12px auto 0;" onclick="copyEntries()">Copy to Clipboard</button>
+    </div>
   </div>
 
   <!-- ═══ ENTRY DETAIL ═══ -->
@@ -929,8 +1107,25 @@ const INT_QUESTIONS = [
 //  STATE & STORAGE
 // ═══════════════════════════════════════════
 
+function pad2(n) { return String(n).padStart(2, '0'); }
+
 function getTodayKey() {
-  return new Date().toISOString().slice(0, 10);
+  const d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+
+let storageOK = true;
+let currentDetailKey = null;
+
+function blankEntry() {
+  return {
+    inventory: Array(7).fill(''),
+    dialogue: Array(5).fill(''),
+    integration: Array(4).fill(''),
+    completed: false,
+    completedAt: null,
+    breathDone: false
+  };
 }
 
 function loadEntries() {
@@ -939,31 +1134,59 @@ function loadEntries() {
 }
 
 function saveEntries(entries) {
-  localStorage.setItem('rp_entries', JSON.stringify(entries));
+  try {
+    localStorage.setItem('rp_entries', JSON.stringify(entries));
+    storageOK = true;
+    return true;
+  } catch(e) {
+    storageOK = false;
+    showStorageWarning();
+    return false;
+  }
+}
+
+function testStorage() {
+  try {
+    localStorage.setItem('rp_test', '1');
+    localStorage.removeItem('rp_test');
+  } catch(e) {
+    storageOK = false;
+    showStorageWarning();
+  }
+}
+
+function showStorageWarning() {
+  if (document.getElementById('storage-warning')) return;
+  const el = document.createElement('div');
+  el.id = 'storage-warning';
+  el.className = 'storage-warning';
+  el.setAttribute('role', 'alert');
+  el.textContent = 'This browser is blocking local storage. Your entries will disappear when you close this page. Turn off private browsing, or add the app to your home screen.';
+  document.body.appendChild(el);
 }
 
 function getTodayEntry() {
   const entries = loadEntries();
-  const today = getTodayKey();
-  if (!entries[today]) {
-    entries[today] = {
-      inventory: Array(7).fill(''),
-      dialogue: Array(5).fill(''),
-      integration: Array(4).fill(''),
-      completed: false,
-      completedAt: null,
-      breathDone: false
-    };
-    saveEntries(entries);
-  }
-  return entries[today];
+  return entries[getTodayKey()] || blankEntry();
 }
 
 function updateTodayEntry(patch) {
   const entries = loadEntries();
   const today = getTodayKey();
-  entries[today] = Object.assign(entries[today] || {}, patch);
+  entries[today] = Object.assign(blankEntry(), entries[today] || {}, patch);
   saveEntries(entries);
+}
+
+function pruneEmptyEntries() {
+  const entries = loadEntries();
+  let changed = false;
+  Object.keys(entries).forEach(key => {
+    const e = entries[key] || {};
+    const answers = [...(e.inventory || []), ...(e.dialogue || []), ...(e.integration || [])];
+    const hasText = answers.some(v => v && String(v).trim());
+    if (!hasText && !e.completed) { delete entries[key]; changed = true; }
+  });
+  if (changed) saveEntries(entries);
 }
 
 // ═══════════════════════════════════════════
@@ -1216,44 +1439,220 @@ function goHistory() {
   goScreen('history');
 }
 
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
 function viewEntry(dateKey) {
   const entries = loadEntries();
   const e = entries[dateKey];
   if (!e) return;
 
+  currentDetailKey = dateKey;
   const d = new Date(dateKey + 'T12:00:00');
   const dateLabel = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 
-  function qa(questions, answers, prefix) {
+  function qa(questions, answers) {
     return questions.map((q, i) => {
-      const a = (answers && answers[i]) ? answers[i].trim() : '';
-      return `<div class="detail-qa">
-        <p class="detail-q">${q}</p>
-        <div class="detail-a ${a ? '' : 'empty'}">${a || 'Not answered'}</div>
-      </div>`;
+      const a = (answers && answers[i]) ? String(answers[i]).trim() : '';
+      return '<div class="detail-qa">' +
+        '<p class="detail-q">' + esc(q) + '</p>' +
+        '<div class="detail-a' + (a ? '' : ' empty') + '">' + (a ? esc(a) : 'Not answered') + '</div>' +
+        '</div>';
     }).join('');
   }
 
-  const html = `
-    <div class="detail-date">${dateLabel}</div>
-    <h2 class="detail-title">Reflexive Practice</h2>
-
-    <div class="detail-section-head">Section I — Inventory</div>
-    ${qa(INV_QUESTIONS, e.inventory, 'inv')}
-
-    <hr class="divider">
-    <div class="detail-section-head">Section II — Dialogue</div>
-    ${qa(DIA_QUESTIONS, e.dialogue, 'dia')}
-
-    <hr class="divider">
-    <div class="detail-section-head">Section III — Integration</div>
-    ${qa(INT_QUESTIONS, e.integration, 'int')}
-
-    <div style="padding-bottom: 40px;"></div>
-  `;
+  const html =
+    '<div class="detail-date">' + dateLabel + '</div>' +
+    '<h2 class="detail-title">The Sociological Tenth Step</h2>' +
+    '<div class="detail-section-head">Section I — Inventory</div>' + qa(INV_QUESTIONS, e.inventory) +
+    '<hr class="divider">' +
+    '<div class="detail-section-head">Section II — Dialogue</div>' + qa(DIA_QUESTIONS, e.dialogue) +
+    '<hr class="divider">' +
+    '<div class="detail-section-head">Section III — Integration</div>' + qa(INT_QUESTIONS, e.integration) +
+    '<div style="padding-bottom: 24px;"></div>' +
+    '<button class="btn-ghost danger" onclick="deleteEntry()">Delete this entry</button>' +
+    '<div style="padding-bottom: 40px;"></div>';
 
   document.getElementById('entry-detail-content').innerHTML = html;
   goScreen('entry-detail');
+}
+
+// ═══════════════════════════════════════════
+//  ABOUT
+// ═══════════════════════════════════════════
+
+function goAbout() {
+  goScreen('about');
+}
+
+// ═══════════════════════════════════════════
+//  ACCESSIBILITY
+// ═══════════════════════════════════════════
+
+function labelFields() {
+  [['inv-', INV_QUESTIONS], ['dia-', DIA_QUESTIONS], ['int-', INT_QUESTIONS]].forEach(pair => {
+    pair[1].forEach((q, i) => {
+      const el = document.getElementById(pair[0] + i);
+      if (el) el.setAttribute('aria-label', q);
+    });
+  });
+}
+
+// ═══════════════════════════════════════════
+//  INSTALL
+// ═══════════════════════════════════════════
+
+let deferredInstallPrompt = null;
+
+function isStandalone() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function isIOS() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function initInstallCard() {
+  const card = document.getElementById('install-card');
+  if (!card || isStandalone()) return;
+  try { if (localStorage.getItem('rp_install_dismissed') === '1') return; } catch(e) {}
+
+  let html = '<h3>Keep this on your home screen</h3>';
+  if (isIOS()) {
+    html += '<p>Your entries live in this browser. Adding the journal to your home screen helps Safari keep them.</p>' +
+            '<ol><li>Tap the Share button.</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>';
+  } else if (deferredInstallPrompt) {
+    html += '<p>Your entries live in this browser. Installing the journal helps the browser keep them.</p>' +
+            '<button class="btn-secondary" onclick="promptInstall()">Install the Journal</button>';
+  } else {
+    html += '<p>Your entries live in this browser. Open your browser menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>';
+  }
+  html += '<button class="btn-ghost dismiss" onclick="dismissInstall()">Not now</button>';
+  card.innerHTML = html;
+  card.hidden = false;
+}
+
+function promptInstall() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; });
+}
+
+function dismissInstall() {
+  try { localStorage.setItem('rp_install_dismissed', '1'); } catch(e) {}
+  document.getElementById('install-card').hidden = true;
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  initInstallCard();
+});
+
+// ═══════════════════════════════════════════
+//  EXPORT
+// ═══════════════════════════════════════════
+
+function answeredEntries() {
+  const entries = loadEntries();
+  return Object.keys(entries).sort().filter(key => {
+    const e = entries[key] || {};
+    const all = [...(e.inventory || []), ...(e.dialogue || []), ...(e.integration || [])];
+    return all.some(v => v && String(v).trim());
+  }).map(key => [key, entries[key]]);
+}
+
+function buildExport() {
+  const items = answeredEntries();
+  if (!items.length) return null;
+
+  const lines = [];
+  lines.push('# The Sociological Tenth Step');
+  lines.push('');
+  lines.push('Reflexive Practice Journal');
+  lines.push('');
+  lines.push('Exported ' + new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }));
+  lines.push('');
+
+  items.slice().reverse().forEach(pair => {
+    const key = pair[0];
+    const e = pair[1];
+    const d = new Date(key + 'T12:00:00');
+    lines.push('---');
+    lines.push('');
+    lines.push('## ' + d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }));
+    lines.push('');
+    [['I. Inventory', INV_QUESTIONS, e.inventory],
+     ['II. Dialogue', DIA_QUESTIONS, e.dialogue],
+     ['III. Integration', INT_QUESTIONS, e.integration]].forEach(section => {
+      lines.push('### ' + section[0]);
+      lines.push('');
+      section[1].forEach((q, i) => {
+        const a = (section[2] && section[2][i]) ? String(section[2][i]).trim() : '';
+        lines.push('**' + q + '**');
+        lines.push('');
+        lines.push(a || '_Not answered._');
+        lines.push('');
+      });
+    });
+  });
+
+  return lines.join('\n');
+}
+
+function exportEntries() {
+  const text = buildExport();
+  if (!text) { alert('There is nothing to download yet. Complete a practice first.'); return; }
+
+  const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'sociological-tenth-step-' + getTodayKey() + '.md';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function copyEntries() {
+  const text = buildExport();
+  if (!text) { alert('There is nothing to copy yet. Complete a practice first.'); return; }
+  const done = () => alert('Copied. Paste it into a note or email to yourself.');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); }
+  catch(e) { alert('Copy failed. Use Download Entries instead.'); }
+  document.body.removeChild(ta);
+}
+
+// ═══════════════════════════════════════════
+//  DELETE
+// ═══════════════════════════════════════════
+
+function deleteEntry() {
+  if (!currentDetailKey) return;
+  if (!confirm('Delete this entry? This cannot be undone.')) return;
+  const entries = loadEntries();
+  delete entries[currentDetailKey];
+  saveEntries(entries);
+  currentDetailKey = null;
+  goHistory();
 }
 
 // ═══════════════════════════════════════════
@@ -1261,8 +1660,12 @@ function viewEntry(dateKey) {
 // ═══════════════════════════════════════════
 
 window.addEventListener('DOMContentLoaded', () => {
+  testStorage();
+  pruneEmptyEntries();
+  labelFields();
   initLanding();
   populateSectionFields();
+  initInstallCard();
 
   // Register service worker
   if ('serviceWorker' in navigator) {
